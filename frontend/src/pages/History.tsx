@@ -71,6 +71,25 @@ export default function History() {
     .filter((s) => filterCategory === 'All' || s.category === filterCategory)
     .filter((s) => !search || s.item?.toLowerCase().includes(search.toLowerCase()));
 
+  const exportHistory = () => {
+    const cell = (value: unknown) => {
+      const text = String(value ?? '');
+      const safe = /^\s*[=+@-]|^[\t\r\n]/.test(text) ? "'" + text : text;
+      return '"' + safe.replaceAll('"', '""') + '"';
+    };
+    const rows = filteredScans.map((scan) => [
+      scan.timestamp, scan.item, scan.category, scan.inputMethod, scan.guidance,
+    ].map(cell).join(','));
+    const url = URL.createObjectURL(new Blob([
+      ['timestamp,item,category,input_method,guidance', ...rows].join('\r\n'),
+    ], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'diome-scan-history.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const categories = ['All', 'Recyclable', 'Organic', 'Hazardous', 'Non-Recyclable'];
 
   const categoryStyle: Record<string, string> = {
@@ -89,6 +108,14 @@ export default function History() {
       <section>
         <h1 className="text-on-surface mb-2 text-4xl font-extrabold">Scan History</h1>
         <p className="text-on-surface-variant font-medium">All your classified waste items</p>
+        <button
+          type="button"
+          onClick={exportHistory}
+          disabled={loading || filteredScans.length === 0}
+          className="mt-4 rounded-full bg-primary px-5 py-3 font-bold text-white disabled:opacity-50"
+        >
+          Download filtered history CSV
+        </button>
       </section>
 
       {/* Search + Filter */}

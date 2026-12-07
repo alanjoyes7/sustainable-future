@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000, choose **Start browser demo**, open **Scanner**, and enter `banana peel`. The built-in text rules also cover plastic bottles, batteries, paper, metal cans, and wrappers. Demo history stays in your browser. Photos require the optional Gemini integration.
+Open http://localhost:3000, choose **Start browser demo**, open **Scanner**, and enter `banana peel`. The built-in text rules also cover plastic bottles, batteries, paper, metal cans, and wrappers. Demo history stays in your browser. From **History**, filter your scans and download the filtered records as CSV. Photos require the optional Gemini integration.
 
 ## Architecture
 
