@@ -40,7 +40,7 @@ export default function Layout() {
     '/history': 'Scan History',
   };
 
-  const activeTitle = pageTitles[location.pathname] || 'The Biome';
+  const activeTitle = pageTitles[location.pathname] || 'The Diome';
   const firstName = currentUser?.displayName?.split(' ')[0] || 'Eco Explorer';
 
   return (
@@ -52,7 +52,7 @@ export default function Layout() {
               <Leaf className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-800 to-primary tracking-tight hidden xl:block select-none">
-              The Biome
+              The Diome
             </h1>
           </div>
 

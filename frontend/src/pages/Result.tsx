@@ -34,7 +34,7 @@ export default function Result() {
   const contaminationTips = result.contaminationTips?.length ? result.contaminationTips : fallbackTips[result.category] || fallbackTips.Unknown;
   const rewardBadge = result.rewardBadge || (result.category === 'Recyclable' ? 'Circular Hero' : result.category === 'Organic' ? 'Compost Champion' : 'Eco Explorer');
   const earthPoints = Math.max(12, Math.round(result.ecoScore * 1.15 + contaminationTips.length * 4));
-  const shareText = `I used The Biome to classify ${result.item} as ${result.category} and could save ${result.co2Savings} of CO₂ with proper disposal. #Hackathon #Sustainability`;
+  const shareText = `I used The Diome to classify ${result.item} as ${result.category} and could save ${result.co2Savings} of CO₂ with proper disposal.`;
 
   const handleCopyReceipt = async () => {
     try {

@@ -231,7 +231,7 @@ export default function Settings() {
       </section>
 
       <p className="text-on-surface-variant/50 pb-4 text-center text-xs font-medium">
-        The Biome · v1.1.0 · Refined for Hackathon 2026
+        The Diome · v1.1.0
       </p>
     </motion.div>
   );
