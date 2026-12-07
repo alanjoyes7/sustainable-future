@@ -4,6 +4,8 @@ The Diome helps households decide what to do with everyday waste. Describe an it
 
 ![The Diome waste scanner](screenshots/img3.jpeg)
 
+[Try the free Render demo](https://alanjoyes-the-diome.onrender.com/)
+
 ## Try it locally
 
 Requires Node.js 22.12+ and npm.
