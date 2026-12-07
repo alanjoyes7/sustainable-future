@@ -52,6 +52,7 @@ export default function AuthPage() {
           <button className="w-full bg-primary text-white rounded-full p-4 font-bold" type="button" onClick={handleGoogleSignIn}>
             Start browser demo
           </button>
+          <a href="/account/" className="mt-4 block text-center font-medium text-primary">Log in or sign up</a>
         </section>
       </main>
     );

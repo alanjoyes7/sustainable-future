@@ -27,3 +27,5 @@ Open http://localhost:3000, choose **Start browser demo**, open **Scanner**, and
 Disposal rules vary by municipality. Treat the map and CO₂ values as illustrative and check local guidance for hazardous waste.
 
 **Contributors** · [Alan Joyes](https://github.com/alanjoyes7) and Adwaith P. S.
+
+The hosted demo links to optional accounts. See the [portfolio account setup](https://github.com/alanjoyes7/alanjoyes7#optional-portfolio-accounts) to activate email/password authentication with Firebase Spark. The public demo remains available and does not share or sync its sample data with the account page.
