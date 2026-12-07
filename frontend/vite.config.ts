@@ -1,11 +1,10 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, loadEnv} from 'vite';
+import {defineConfig} from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(({mode}) => {
-  const env = loadEnv(mode, '..', '');
+export default defineConfig(() => {
   return {
     plugins: [
       react(), 
@@ -13,8 +12,8 @@ export default defineConfig(({mode}) => {
       VitePWA({
         registerType: 'autoUpdate',
         manifest: {
-          name: 'Earthly Impact',
-          short_name: 'Earthly',
+          name: 'The Diome',
+          short_name: 'The Diome',
           description: 'AI-Powered Waste Classification',
           theme_color: '#4caf50',
           background_color: '#ffffff',
@@ -30,9 +29,6 @@ export default defineConfig(({mode}) => {
         }
       })
     ],
-    define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY || env.VITE_GEMINI_API_KEY),
-    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -46,7 +42,6 @@ export default defineConfig(({mode}) => {
             react: ['react', 'react-dom', 'react-router-dom'],
             firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
             maps: ['leaflet', 'react-leaflet'],
-            ai: ['@google/genai'],
             ui: ['lucide-react', 'motion', 'react-hot-toast'],
           },
         },

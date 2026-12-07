@@ -1,132 +1,27 @@
-# 🌱 The-Diome
+# The Diome
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-green?style=for-the-badge\&logo=google-chrome)](https://the-biome-313680272624.asia-south1.run.app/)
-[![GitHub Repo](https://img.shields.io/badge/Repository-View-blue?style=for-the-badge\&logo=github)](https://github.com/alanjoyes7/sustainable-future)
-[![Powered by Google AI](https://img.shields.io/badge/Powered%20by-Google%20AI-orange?style=for-the-badge\&logo=google)]()
-[![Deploy-GCP](https://img.shields.io/badge/Deploy-Google%20Cloud%20Run-4285F4?style=for-the-badge\&logo=google-cloud)]()
+The Diome helps households decide what to do with everyday waste. Describe an item, get disposal guidance, and revisit your previous classifications through the dashboard.
 
----
+![The Diome waste scanner](screenshots/img3.jpeg)
 
-## 📌 Problem Statement
+## Try it locally
 
-The world is facing increasing environmental challenges such as climate change, unsustainable resource usage, and lack of awareness about eco-friendly practices. Many individuals struggle to understand their environmental impact and take meaningful action toward sustainability.
+Requires Node.js 22.12+ and npm.
 
----
-
-## 💡 Project Description
-
-**The-Diome** is an AI-powered sustainability platform that helps users track, analyze, and improve their environmental impact.
-
-### 🔧 Features
-
-* ♻️ AI-powered waste classification (camera + upload)
-* 📊 Environmental impact tracking (CO2, waste, trees)
-* 🏆 Gamified leaderboard & eco challenges
-* 📅 Weekly sustainability tasks
-* 🧠 Daily eco insights powered by AI
-
-### 🚀 How it works
-
-* User scans waste using camera or uploads image
-* Google AI (Gemini) analyzes and classifies waste
-* System calculates environmental impact
-* Users earn eco points and track progress
-
----
-
-## 🧠 Google AI Usage
-
-### 🛠️ Tools / Models Used
-
-* Google AI Studio
-* Gemini API
-* Google Cloud Run
-
-### ⚙️ How Google AI Was Used
-
-* Gemini AI is used to classify waste from images
-* Generates eco tips and sustainability insights
-* Provides intelligent responses in real-time
-* Enables smart environmental decision-making
-
----
-
-## 📸 Proof of Google AI Usage
-
-![AI Proof](./proof/proof1.png)
-
----
-
-## 🖼️ Screenshots
-
-### 🔐 Authentication Page
-
-![Screenshot 1](./screenshots/img1.jpeg)
-
-### 📊 Dashboard
-
-![Screenshot 2](./screenshots/img2.jpeg)
-
-### 📷 AI Waste Scanner
-
-![Screenshot 3](./screenshots/img3.jpeg)
-
-### 🤖 AI Classification in Progress
-
-![Screenshot 4](./screenshots/img4.jpeg)
-
----
-
-## 🎥 Demo Video
-
-📺 **Watch Demo:**
-https://drive.google.com/file/d/14tfx8kxOutwYGyv5fxfGBWnZu0oEzh_J/view?usp=drive_link
-
----
-
-## ⚙️ Installation Steps
-
-```bash
-# Clone the repository
-git clone https://github.com/alanjoyes7/sustainable-future.git
-
-# Navigate into the project
-cd sustainable-future
-
-# Install dependencies
-npm install
-
-# Start the development server
-npm start
+```sh
+npm ci
+npm run dev
 ```
 
----
+Open http://localhost:3000, choose **Start browser demo**, open **Scanner**, and enter `banana peel`. The built-in text rules also cover plastic bottles, batteries, paper, metal cans, and wrappers. Demo history stays in your browser. Photos require the optional Gemini integration.
 
-## 🏗️ Tech Stack
+## Architecture
 
-* **Frontend:** HTML / CSS / JavaScript
-* **Backend:** Node.js
-* **AI:** Google Gemini API
-* **Deployment:** Google Cloud Run
+- React, Vite, and a service worker provide the installable web interface.
+- Express serves the production build and an optional classification endpoint. Build and run with `npm run build && npm start`, then check `GET /api/health`.
+- To enable remote classification in a local or trusted environment, set `VITE_ENABLE_REMOTE_CLASSIFICATION=true` before building and set `GEMINI_API_KEY` on the server. The key stays server-side. `GEMINI_MODEL` optionally overrides the model. The endpoint has no user authentication, so leave remote classification disabled on public deployments.
+- Firebase Auth and Firestore are optional. See [.env.example](.env.example) for client settings.
 
----
+Disposal rules vary by municipality. Treat the map and CO₂ values as illustrative and check local guidance for hazardous waste.
 
-## 🌍 Future Scope
-
-* 📱 Mobile app version
-* 🌐 Real-time environmental data integration
-* 🧑‍🤝‍🧑 Community features
-* 📊 Advanced analytics dashboard
-
----
-
-## 👨‍💻 Contributors
-
-* [Alan Joyes](https://github.com/alanjoyes7)
-* [Adwaith P. S]
-
----
-
-## ⭐ Support
-
-If you like this project, give it a ⭐ on GitHub!
+**Contributors** · [Alan Joyes](https://github.com/alanjoyes7) and Adwaith P. S.

@@ -39,7 +39,27 @@ export default function AuthPage() {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       console.error('Google sign-in error:', error);
       // toast handled
-    } 
+    }
+  };
+
+  if (!isFirebaseConfigured) {
+    return (
+      <main className="min-h-screen grid place-items-center bg-surface p-6">
+        <section className="w-full max-w-md bg-white rounded-3xl p-8 shadow-xl">
+          <Leaf className="w-8 h-8 text-primary mb-4" aria-hidden="true" />
+          <h1 className="text-3xl font-extrabold">Try The Diome</h1>
+          <p className="my-4">Look up disposal guidance and explore the dashboard. Your demo history stays in this browser.</p>
+          <button className="w-full bg-primary text-white rounded-full p-4 font-bold" type="button" onClick={handleGoogleSignIn}>
+            Start browser demo
+          </button>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <div className="min-h-screen grid place-items-center bg-surface p-6">
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md bg-white p-8 rounded-[2.5rem] shadow-2xl border border-outline-variant/10 z-10"
@@ -49,25 +69,20 @@ export default function AuthPage() {
             <Leaf className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-3xl font-extrabold text-on-surface tracking-tight">
-            {isLogin ? 'Welcome Back' : 'Join The Biome'}
+            {isLogin ? 'Welcome Back' : 'Join The Diome'}
           </h1>
           <p className="text-on-surface-variant text-sm mt-2 text-center flex-wrap">
             {isLogin ? 'Sign in to track your earthly impact and keep saving the planet.' : 'Create an account to start tracking your earthly impact.'}
           </p>
         </div>
 
-        {!isFirebaseConfigured && (
-          <div className="mb-6 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-primary font-medium">
-            Firebase keys are not configured locally, so the app will use <span className="font-bold">Demo Mode</span> and local storage.
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1">Email</label>
+            <label htmlFor="email" className="text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1">Email</label>
             <div className="relative">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-on-surface-variant" />
               <input 
+                id="email"
                 type="email" 
                 required
                 value={email}
@@ -79,10 +94,11 @@ export default function AuthPage() {
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1">Password</label>
+            <label htmlFor="password" className="text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1">Password</label>
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-on-surface-variant" />
               <input 
+                id="password"
                 type="password"
                 required
                 value={password}

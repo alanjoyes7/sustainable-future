@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx backend/server.ts",
+    "dev": "tsx backend/server.ts --dev",
     "build": "cd frontend && vite build",
     "start": "node backend/server.ts",
     "preview": "cd frontend && vite preview",
